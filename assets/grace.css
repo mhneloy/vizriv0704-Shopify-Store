@@ -131,15 +131,37 @@ html.grace-dialog-open {
 .grace-desktop-nav a:hover, .grace-mobile-nav a:hover { text-decoration: underline; }
 .grace-header-actions { display: flex; align-items: center; justify-self: end; gap: 14px; }
 .grace-header-cart {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
   min-height: 44px;
-  font-size: .875rem;
-  font-weight: 600;
+  text-decoration: none;
+}
+.grace-header-cart svg { display: block; width: 24px; height: 24px; }
+.grace-header-cart-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
-.grace-header-cart span { min-width: 1.5em; padding: 0 .3em; background: var(--champagne); text-align: center; }
+.grace-header-cart-count {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 0;
+  min-width: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--white);
+  border-radius: 99px;
+  background: var(--espresso);
+  color: var(--white);
+  font-size: .6875rem;
+  font-weight: 650;
+  line-height: 16px;
+  text-align: center;
+}
 .grace-mobile-nav { display: none; }
 
 .grace-hero-grid { display: grid; grid-template-columns: 46% 54%; min-height: 620px; }
@@ -177,10 +199,19 @@ html.grace-dialog-open {
 .grace-category a { display: block; text-decoration: none; }
 .grace-category a:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
 .grace-category h3 { min-height: 55px; padding: 14px 12px; text-align: center; font-size: clamp(1.125rem, 1.65vw, 1.5rem); }
-.grace-category-image, .grace-product-image, .grace-basket-image { background: var(--ivory); }
-.grace-category-image img, .grace-product-image img, .grace-basket-image img { width: 100%; height: 100%; object-fit: contain; }
+.grace-category-image, .grace-basket-image { background: var(--ivory); }
+.grace-category-image img, .grace-basket-image img { width: 100%; height: 100%; object-fit: contain; }
 .grace-category-image { aspect-ratio: 1.35; }
-.grace-product-image { aspect-ratio: 1.2; }
+.grace-product-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+  background: var(--ivory);
+}
+.grace-product-image { position: absolute; inset: 0; }
+.grace-product-image img { width: 100%; height: 100%; object-fit: contain; }
 .grace-product {
   --ink: var(--espresso);
   --paper: var(--white);
@@ -192,16 +223,18 @@ html.grace-dialog-open {
   color: var(--espresso);
 }
 .grace-product-copy { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: 18px; }
-.grace-product h3 { margin-block: 9px 8px; }
+.grace-product h3 { margin-block: 9px 8px; min-block-size: 2.3em; font-size: clamp(1.25rem, 1.65vw, 1.625rem); overflow-wrap: anywhere; }
 .grace-product .grace-price { font-weight: 650; }
 .grace-product .grace-richtext { margin-block: 10px 18px; font-size: .9375rem; }
 .grace-product-form { display: grid; gap: 12px; margin-top: auto; }
 .grace-product-form p { font-size: .875rem; }
 .grace-product-form .grace-button:disabled { opacity: .6; cursor: default; }
 .grace-product-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
-.grace-product-controls > div:has(select) { flex: 1 0 120px; }
+.grace-product-variant { flex: 1 0 100px; min-width: 0; }
 .grace-product-controls input { width: 5rem; }
 .grace-product-controls label, .grace-form label { display: block; margin-block-end: 4px; font-size: .875rem; font-weight: 600; }
+.grace-product-actions { display: flex; align-items: stretch; gap: 8px; }
+.grace-product-actions > * { min-width: 0; flex: 1 1 0; padding-inline: 8px; }
 .grace input, .grace select, .grace textarea {
   width: 100%;
   min-height: 44px;
@@ -213,6 +246,37 @@ html.grace-dialog-open {
   font: 400 1rem/1.4 var(--body);
 }
 .grace select { appearance: none; padding-inline-end: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23302823' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+
+.grace-detail { padding-block: clamp(22px, 4vw, 56px) clamp(48px, 7vw, 96px); }
+.grace-detail-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 16px; font-size: .875rem; }
+.grace-detail-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.grace-gallery { min-width: 0; }
+.grace-gallery-stage {
+  position: relative;
+  aspect-ratio: var(--gallery-ratio, 1);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #f4eee2;
+}
+.grace-gallery-stage > * { position: absolute; inset: 0; }
+.grace-gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
+.grace-gallery-empty { display: grid; place-items: center; padding: 16px; text-align: center; }
+.grace-gallery-thumbnails { display: flex; gap: 12px; margin: 14px 0 0; padding: 4px; list-style: none; overflow-x: auto; }
+.grace-gallery-thumbnails li { flex: 0 0 72px; }
+.grace-gallery-thumbnails a { display: block; aspect-ratio: 1; border: 1px solid var(--rule); background: var(--white); }
+.grace-gallery-thumbnails a[aria-current="true"] { border-color: var(--espresso); box-shadow: 0 0 0 1px var(--espresso); }
+.grace-gallery-thumbnails img { width: 100%; height: 100%; object-fit: contain; }
+.grace-detail-summary { padding-top: clamp(6px, 2vw, 26px); overflow-wrap: anywhere; }
+.grace-detail-summary h1 { margin: 12px 0 16px; font-size: clamp(2.35rem, 4vw, 4rem); }
+.grace-detail-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 1.375rem; font-weight: 650; }
+.grace-detail-price s { color: #67594c; font-size: 1rem; font-weight: 400; }
+.grace-detail-summary .grace-product-form { margin-top: 23px; }
+.grace-detail-summary .grace-product-controls { gap: 14px; }
+.grace-detail-summary .grace-product-actions { margin-top: 4px; }
+.grace .grace-detail-availability { margin-top: 20px; font-weight: 600; }
+.grace-detail-description { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.grace-detail-description h2 { margin-bottom: 12px; font-size: 1.625rem; }
+.grace-detail-description table { display: block; max-width: 100%; overflow-x: auto; }
 
 .grace-fragrance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .grace-fragrance-panel { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); }
@@ -366,6 +430,9 @@ html.grace-dialog-open {
   .grace-section-heading { margin-block-end: 24px; }
   .grace-grid, .grace-fragrance-grid, .grace-story, .grace-contact, .grace-footer-main, .grace-order-steps { grid-template-columns: minmax(0, 1fr); }
   .grace-grid--collections, .grace-grid--baskets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grace-product h3 { min-block-size: 0; }
+  .grace-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .grace-detail-summary { padding-top: 0; }
   .grace-fragrance-image { aspect-ratio: 1.45; }
   .grace-basket-copy { padding: 10px; }
   .grace-basket h3 { font-size: 1.125rem; }

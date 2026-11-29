@@ -6,10 +6,20 @@
     <meta name="theme-color" content="#faf7f0">
     {% assign grace_title = 'Created by Grace Designs | Thoughtful Gifts & Fragrances' %}
     {% assign grace_description = 'Explore handcrafted gifts, natural soaps, fragrances, scented sachets and custom gift baskets from Created by Grace Designs.' %}
+    {% assign grace_type = 'website' %}
     {% if settings.share_image != blank %}
       {% assign grace_share = settings.share_image | image_url: width: 1200 %}
     {% else %}
       {% assign grace_share = 'grace-gracey.jpg' | asset_url %}
+    {% endif %}
+    {% if request.page_type == 'product' %}
+      {% assign grace_title = page_title | default: product.title %}
+      {% unless grace_title contains shop.name %}{% assign grace_title = grace_title | append: ' | ' | append: shop.name %}{% endunless %}
+      {% assign grace_description = page_description | default: product.description | strip_html | strip_newlines | default: product.title | truncate: 155 %}
+      {% assign grace_type = 'product' %}
+      {% if product.featured_image != blank %}
+        {% assign grace_share = product.featured_image | image_url: width: 1200 %}
+      {% endif %}
     {% endif %}
     {% assign grace_share_prefix = grace_share | slice: 0, 2 %}
     {% if grace_share_prefix == '//' %}
@@ -21,7 +31,7 @@
     {% if settings.favicon != blank %}
       <link rel="icon" href="{{ settings.favicon | image_url: width: 32 }}">
     {% endif %}
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ grace_type }}">
     <meta property="og:title" content="{{ grace_title | escape }}">
     <meta property="og:description" content="{{ grace_description | escape }}">
     <meta property="og:url" content="{{ canonical_url }}">
@@ -30,6 +40,7 @@
     {{ 'grace.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'grace.js' | asset_url }}" defer></script>
     <script src="{{ 'grace-cart.js' | asset_url }}" defer></script>
+    <script src="{{ 'grace-product.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
   <body class="grace">

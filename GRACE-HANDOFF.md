@@ -1,6 +1,6 @@
 # Created by Grace Designs Shopify homepage
 
-The Grace design lives on the homepage of this theme. The header and footer are editable Grace sections. The other sections can be reordered in the Shopify Theme Editor. The original Bridey layout and its product, collection, account, and cart templates are still present in the theme.
+Grace styles the homepage and the default product page. Both use the editable Grace header and footer. The former default product template is available as the `bridey` alternate.
 
 ## Edit the homepage
 
@@ -10,6 +10,11 @@ The Grace design lives on the homepage of this theme. The header and footer are 
 4. In **Grace products**, select an active Shopify product available to the Online Store in each block. The supplied handles are preset. Reselect any product whose handle differs. The selected product supplies the title, variant pricing, and featured image unless an image override is set. Keep variant choices off for the sachet set until its scent selection is confirmed.
 5. Keep the preset navigation anchors when editing existing sections. If you replace a section or card, give its replacement the same anchor and use each anchor once. For example, the Natural Soaps product card uses `soaps`.
 6. Product orders use Shopify checkout. The optional message in the cart drawer is submitted as the cart note. Custom gift baskets use the inquiry form. Leave the optional external payment links off for product orders.
+
+## Edit product details
+
+- **View More** opens the linked Shopify product. Use the **Default product** theme template for products that should use the Grace design.
+- Edit the title, description, images, pricing, and variants in **Products** in Shopify admin. In the theme editor, **Grace product details** controls the add-to-cart label and accepts product app blocks.
 
 ## Before publishing
 

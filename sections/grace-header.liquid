@@ -1,3 +1,14 @@
+{% liquid
+  assign home_url = ''
+  unless request.page_type == 'index'
+    assign home_url = routes.root_url
+  endunless
+  assign cta_url = section.settings.cta_url | default: '#collection'
+  assign cta_prefix = cta_url | slice: 0, 1
+  if cta_prefix == '#'
+    assign cta_url = cta_url | prepend: home_url
+  endif
+%}
 {% if section.settings.show_announcement and section.settings.announcement != blank %}
   <div class="grace-announcement">{{ section.settings.announcement | escape }}</div>
 {% endif %}
@@ -9,14 +20,16 @@
       </summary>
       <nav aria-label="Mobile navigation">{% render 'grace-nav' %}</nav>
     </details>
-    <a class="grace-brand" href="#home" aria-label="Created by Grace Designs home">
+    <a class="grace-brand" href="{{ home_url }}#home" aria-label="Created by Grace Designs home">
       {% render 'grace-image', image: section.settings.logo, artwork: 'logo', alt: 'Created by Grace Designs', sizes: '(max-width: 767px) 112px, 142px', eager: true %}
     </a>
     <nav class="grace-desktop-nav" aria-label="Main navigation">{% render 'grace-nav' %}</nav>
     <div class="grace-header-actions">
-      <a class="grace-button grace-header-cta" href="{{ section.settings.cta_url | default: '#collection' }}">{{ section.settings.cta_label | escape }}</a>
+      <a class="grace-button grace-header-cta" href="{{ cta_url }}">{{ section.settings.cta_label | escape }}</a>
       <a class="grace-header-cart" href="{{ routes.cart_url }}" data-grace-cart-open aria-haspopup="dialog" aria-controls="GraceCartDrawer">
-        Cart <span data-grace-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+        <span class="grace-header-cart-label">Cart</span>
+        <span aria-hidden="true">{% render 'icon-cart' %}</span>
+        <span class="grace-header-cart-count" data-grace-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
       </a>
     </div>
   </div>

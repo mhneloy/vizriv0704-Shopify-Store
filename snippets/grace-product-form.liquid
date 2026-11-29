@@ -1,0 +1,36 @@
+{% assign variant_id = form_id | append: '-variant' %}
+{% assign quantity_id = form_id | append: '-quantity' %}
+<form class="grace-product-form" id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" data-grace-cart-add>
+  <div class="grace-product-controls">
+    {% if item.variants.size > 1 %}
+      <div class="grace-product-variant">
+        <label for="{{ variant_id }}">{{ variant_label | escape }}</label>
+        <select id="{{ variant_id }}" name="id" data-grace-variant required>
+          {% for option in item.variants %}
+            <option value="{{ option.id }}"
+              data-price="{{ option.price | money_with_currency | strip_html | escape }}"
+              data-compare-price="{% if option.compare_at_price > option.price %}{{ option.compare_at_price | money_with_currency | strip_html | escape }}{% endif %}"
+              data-image="{{ option.featured_image.id }}"
+              {% if option.id == variant.id %}selected{% endif %}{% unless option.available %} disabled{% endunless %}>
+              {{ option.title | escape }}{% unless option.available %} (Sold out){% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% else %}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+    {% endif %}
+    <div>
+      <label for="{{ quantity_id }}">Quantity</label>
+      <input type="number" id="{{ quantity_id }}" name="quantity" inputmode="numeric" value="1" required min="1" max="99" step="1">
+    </div>
+  </div>
+  <div class="grace-product-actions">
+    <button type="submit" class="grace-button" aria-label="{{ order_label | escape }} · {{ item.title | escape }}">
+      {{ order_label | escape }}
+    </button>
+    {% if details_url != blank %}
+      <a class="grace-button grace-button--outline" href="{{ details_url }}" data-grace-view-product aria-label="View More · {{ item.title | escape }}">View More</a>
+    {% endif %}
+  </div>
+</form>

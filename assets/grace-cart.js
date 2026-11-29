@@ -95,18 +95,6 @@
     }, 'Adding to cart…');
   });
 
-  document.addEventListener('change', (event) => {
-    if (!event.target.matches('[data-grace-variant]')) return;
-    const option = event.target.selectedOptions[0];
-    if (!option) return;
-    const card = event.target.closest('[data-grace-product]');
-    const formatter = new Intl.NumberFormat(document.documentElement.lang || 'en-US', {
-      style: 'currency',
-      currency: card.dataset.currency
-    });
-    card.querySelector('[data-grace-unit-price]').textContent = formatter.format(Number(option.dataset.price) / 100);
-  });
-
   document.addEventListener('click', async (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const opener = event.target.closest('[data-grace-cart-open]');

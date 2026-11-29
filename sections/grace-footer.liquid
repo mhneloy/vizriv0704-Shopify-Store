@@ -1,8 +1,10 @@
+{% assign home_url = '' %}
+{% unless request.page_type == 'index' %}{% assign home_url = routes.root_url %}{% endunless %}
 <footer class="grace-footer">
   <div class="grace-wrap">
     <div class="grace-footer-main">
       <div>
-        <a class="grace-brand" href="#home" aria-label="Created by Grace Designs home">
+        <a class="grace-brand" href="{{ home_url }}#home" aria-label="Created by Grace Designs home">
           {% render 'grace-image', image: section.settings.logo, artwork: 'logo', alt: 'Created by Grace Designs', sizes: '142px' %}
         </a>
         {% if section.settings.body != blank %}<div class="grace-richtext">{{ section.settings.body }}</div>{% endif %}

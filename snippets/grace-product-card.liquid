@@ -5,7 +5,6 @@
   if variant.available == false and item.available
     assign variant = item.first_available_variant
   endif
-  assign currency = cart.currency.iso_code | default: shop.currency
   assign cost = variant.price | default: block.settings.price_cents
   assign photo = block.settings.image | default: item.featured_image
   assign card_id = block.settings.anchor | handleize
@@ -13,8 +12,7 @@
     assign card_id = section.id | append: '-' | append: block.id
   endif
   assign card_heading = section.id | append: '-' | append: block.id | append: '-heading'
-  assign variant_id = card_heading | append: '-variant'
-  assign quantity_id = card_heading | append: '-quantity'
+  assign form_id = card_heading | append: '-form'
   assign can_order = false
   assign availability_label = 'Unavailable online'
   if item != blank
@@ -25,13 +23,14 @@
     endif
   endif
 %}
-<article id="{{ card_id }}" class="grace-product" data-grace-product
-    data-currency="{{ currency | escape }}" {{ block.shopify_attributes }}>
-  {% render 'grace-image', image: photo, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-product-image', sizes: '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw' %}
+<article id="{{ card_id }}" class="grace-product" data-grace-product {{ block.shopify_attributes }}>
+  <div class="grace-product-frame">
+    {% render 'grace-image', image: photo, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-product-image', sizes: '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw' %}
+  </div>
   <div class="grace-product-copy">
     {% if block.settings.category != blank %}<p class="grace-eyebrow">{{ block.settings.category | escape }}</p>{% endif %}
     <h3 id="{{ card_heading }}">{{ title | escape }}</h3>
-    <p class="grace-price" data-grace-unit-price>
+    <p class="grace-price" data-grace-unit-price aria-live="polite">
       {% if item != blank and variant != blank %}
         {{ variant.price | money_with_currency }}
       {% elsif cost != blank %}
@@ -42,32 +41,7 @@
     </p>
     {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
     {% if can_order %}
-      <form class="grace-product-form" action="{{ routes.cart_add_url }}" method="post" data-grace-cart-add>
-        <div class="grace-product-controls">
-          {% if item.variants.size > 1 %}
-            <div>
-              <label for="{{ variant_id }}">{{ block.settings.variant_label | escape }}</label>
-              <select id="{{ variant_id }}" name="id" data-grace-variant required>
-                {% for option in item.variants %}
-                  <option value="{{ option.id }}" data-price="{{ option.price }}"
-                    {% if option.id == variant.id %}selected{% endif %}{% unless option.available %} disabled{% endunless %}>
-                    {{ option.title | escape }}{% unless option.available %} (Sold out){% endunless %}
-                  </option>
-                {% endfor %}
-              </select>
-            </div>
-          {% else %}
-            <input type="hidden" name="id" value="{{ variant.id }}">
-          {% endif %}
-          <div>
-            <label for="{{ quantity_id }}">Quantity</label>
-            <input type="number" id="{{ quantity_id }}" name="quantity" inputmode="numeric" value="1" required min="1" max="99" step="1">
-          </div>
-        </div>
-        <button type="submit" class="grace-button grace-order-button" aria-label="{{ block.settings.order_label | escape }} · {{ title | escape }}">
-          {{ block.settings.order_label | escape }}
-        </button>
-      </form>
+      {% render 'grace-product-form', item: item, variant: variant, form_id: form_id, variant_label: block.settings.variant_label, order_label: block.settings.order_label, details_url: item.url %}
     {% else %}
       <div class="grace-product-form">
         {% if item == blank and block.settings.fallback_variants != blank and block.settings.confirm_variants %}
@@ -76,7 +50,12 @@
         {% if request.design_mode and item == blank %}
           <p>Choose a Shopify product in this block to enable checkout.</p>
         {% endif %}
-        <button class="grace-button grace-order-button" type="button" disabled>{{ availability_label }}</button>
+        <div class="grace-product-actions">
+          <button class="grace-button" type="button" disabled>{{ availability_label }}</button>
+          {% if item.url != blank %}
+            <a class="grace-button grace-button--outline" href="{{ item.url }}" aria-label="View More · {{ title | escape }}">View More</a>
+          {% endif %}
+        </div>
       </div>
     {% endif %}
   </div>

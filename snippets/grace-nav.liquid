@@ -1,5 +1,7 @@
-<a href="#home">Home</a>
-<a href="#collection">Our Collection</a>
-<a href="#gift-baskets">Gift Baskets</a>
-<a href="#our-story">Our Story</a>
-<a href="#contact">Contact</a>
+{% assign home_url = '' %}
+{% unless request.page_type == 'index' %}{% assign home_url = routes.root_url %}{% endunless %}
+<a href="{{ home_url }}#home">Home</a>
+<a href="{{ home_url }}#collection">Our Collection</a>
+<a href="{{ home_url }}#gift-baskets">Gift Baskets</a>
+<a href="{{ home_url }}#our-story">Our Story</a>
+<a href="{{ home_url }}#contact">Contact</a>
