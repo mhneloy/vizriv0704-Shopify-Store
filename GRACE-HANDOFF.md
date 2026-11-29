@@ -10,6 +10,7 @@ Grace styles the homepage and the default product page. Both use the editable Gr
 4. In **Grace products**, select an active Shopify product available to the Online Store in each block. The supplied handles are preset. Reselect any product whose handle differs. The selected product supplies the title, variant pricing, and featured image unless an image override is set. Keep variant choices off for the sachet set until its scent selection is confirmed.
 5. Keep the preset navigation anchors when editing existing sections. If you replace a section or card, give its replacement the same anchor and use each anchor once. For example, the Natural Soaps product card uses `soaps`.
 6. Product orders use Shopify checkout. The optional message in the cart drawer is submitted as the cart note. Custom gift baskets use the inquiry form. Leave the optional external payment links off for product orders.
+7. In **Grace gift baskets**, select the corresponding active Shopify product in each basket block. Create any missing products with their prices, variants, and inventory in Shopify first. The cards use the linked product’s price and availability. **Request a Custom Basket** opens a separate email inquiry form below the cards.
 
 ## Edit product details
 

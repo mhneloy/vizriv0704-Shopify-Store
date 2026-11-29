@@ -1,6 +1,6 @@
 {% if section.settings.enabled %}
   {% assign form_id = section.id | prepend: 'GraceContact-' %}
-  <section {% render 'grace-section-attributes', section: section %} data-grace-contact>
+  <section {% render 'grace-section-attributes', section: section %}>
     <div class="grace-wrap grace-contact">
       <div>
         {% render 'grace-heading', settings: section.settings %}
@@ -10,7 +10,7 @@
         {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-section-image', sizes: '(max-width: 767px) 100vw, 50vw' %}
         {% render 'grace-section-action', settings: section.settings %}
       </div>
-      <div data-grace-form-home>
+      <div>
         {% form 'contact', id: form_id, class: 'grace-form' %}
           {% if form.posted_successfully? %}
             <p class="grace-form-feedback" role="status" tabindex="-1" data-grace-feedback="success">Your message was sent. We’ll reply by email.</p>
@@ -20,8 +20,6 @@
               {{ form.errors | default_errors }}
             </div>
           {% endif %}
-          <input type="hidden" name="contact[Inquiry type]" data-grace-field="kind" disabled>
-          <input type="hidden" name="contact[Basket]" data-grace-field="basket" disabled>
           <div class="grace-form-row">
             <div>
               <label for="{{ form_id }}-name">Name</label>
@@ -32,31 +30,18 @@
               <input id="{{ form_id }}-email" name="contact[email]" type="email" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" required{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
             </div>
           </div>
-          <div data-grace-fields="general">
+          <div>
             <label for="{{ form_id }}-subject">Subject</label>
             <input id="{{ form_id }}-subject" name="contact[Subject]" type="text">
           </div>
-          <fieldset class="grace-form-extra" data-grace-fields="basket" hidden disabled>
-            <legend>Basket details</legend>
-            <div class="grace-form-row">
-              <div><label for="{{ form_id }}-occasion">Occasion</label><input id="{{ form_id }}-occasion" name="contact[Occasion]" type="text"></div>
-              <div><label for="{{ form_id }}-budget">Budget (USD)</label><input id="{{ form_id }}-budget" name="contact[Budget (USD)]" type="number" min="0" step="0.01" inputmode="decimal"></div>
-            </div>
-            <div><label for="{{ form_id }}-date">Requested date</label><input id="{{ form_id }}-date" name="contact[Requested date]" type="date"></div>
-          </fieldset>
-          <fieldset class="grace-form-extra" data-grace-fields="delivery" hidden disabled>
-            <label for="{{ form_id }}-region">Delivery region</label>
-            <input id="{{ form_id }}-region" name="contact[Delivery region]" type="text" placeholder="City, state, or ZIP code" required>
-          </fieldset>
           <div>
             <label for="{{ form_id }}-message">Message</label>
             <textarea id="{{ form_id }}-message" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
           </div>
-          <button class="grace-button" type="submit" data-grace-submit>Send Message</button>
+          <button class="grace-button" type="submit">Send Message</button>
         {% endform %}
       </div>
     </div>
-    {% render 'grace-order-drawer', id: form_id %}
   </section>
 {% endif %}
 

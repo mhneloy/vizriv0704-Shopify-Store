@@ -1,0 +1,39 @@
+{% liquid
+  assign item = block.settings.product
+  assign title = item.title | default: block.settings.title
+  assign variant = item.selected_or_first_available_variant | default: item.variants.first
+  if variant.available == false and item.available
+    assign variant = item.first_available_variant
+  endif
+  assign photo = block.settings.image | default: item.featured_image
+  assign form_id = section.id | append: '-' | append: block.id | prepend: 'GraceBasketProduct-'
+  assign option_label = 'Options'
+  if item.options.size == 1
+    assign option_label = item.options.first
+  endif
+%}
+<article class="grace-basket" data-grace-product {{ block.shopify_attributes }}>
+  <div class="grace-basket-frame">
+    {% render 'grace-image', image: photo, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-basket-image', sizes: '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 25vw' %}
+  </div>
+  <div class="grace-basket-copy">
+    <h3>{{ title | escape }}</h3>
+    {% if variant != blank %}<p class="grace-basket-price" data-grace-unit-price aria-live="polite">{{ variant.price | money_with_currency }}</p>{% endif %}
+    {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
+    {% if item.available %}
+      {% render 'grace-product-form', item: item, variant: variant, form_id: form_id, variant_label: option_label, order_label: 'Add to Cart', details_url: item.url %}
+    {% else %}
+      <div class="grace-product-form">
+        {% if request.design_mode and item == blank %}<p>Select a Shopify product for this basket to enable checkout.</p>{% endif %}
+        <div class="grace-product-actions">
+          {% if item != blank %}
+            <button class="grace-button" type="button" disabled>Sold out</button>
+            <a class="grace-button grace-button--outline" href="{{ item.url }}" aria-label="View More · {{ title | escape }}">View More</a>
+          {% else %}
+            <button class="grace-button" type="button" disabled>Unavailable online</button>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</article>

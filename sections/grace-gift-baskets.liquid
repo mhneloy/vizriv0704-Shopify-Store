@@ -5,22 +5,18 @@
       {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-section-image', sizes: '(max-width: 767px) 100vw, 80vw' %}
       <div class="grace-grid grace-grid--baskets">
         {% for block in section.blocks %}
-          <article class="grace-basket" {{ block.shopify_attributes }}>
-            {% render 'grace-image', image: block.settings.image, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-basket-image', sizes: '(max-width: 1023px) 50vw, 25vw' %}
-            <div class="grace-basket-copy">
-              <h3>{{ block.settings.title | escape }}</h3>
-              {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
-              <a class="grace-button grace-button--outline" href="#contact" data-grace-inquiry="basket" data-basket="{{ block.settings.title | escape }}">{{ block.settings.cta_label | escape }}</a>
-            </div>
-          </article>
+          {% render 'grace-basket-card', block: block, section: section %}
         {% endfor %}
       </div>
       {% if section.settings.cta_label != blank %}
-        <div class="grace-section-action">
+        <div class="grace-basket-request">
+          <h3>{{ section.settings.request_heading | escape }}</h3>
+          <div class="grace-richtext">{{ section.settings.request_body }}</div>
           {% if section.settings.cta_url != blank %}
             <a class="grace-button" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label | escape }}</a>
           {% else %}
-            <a class="grace-button" href="#contact" data-grace-inquiry="basket" data-basket="Custom gift basket">{{ section.settings.cta_label | escape }}</a>
+            {% assign request_id = section.id | prepend: 'GraceBasket-' %}
+            {% render 'grace-custom-basket-form', form_id: request_id, label: section.settings.cta_label %}
           {% endif %}
         </div>
       {% endif %}
@@ -59,7 +55,7 @@
       "type": "richtext",
       "id": "body",
       "label": "Description",
-      "default": "<p>Celebrate meaningful moments with a custom gift basket, thoughtfully arranged for the occasion. Each basket is custom made and pricing varies.</p>"
+      "default": "<p>Shop our curated gift baskets and send something special for a meaningful moment.</p>"
     },
     {
       "type": "select",
@@ -205,8 +201,20 @@
     {
       "type": "text",
       "id": "cta_label",
-      "label": "Button label",
+      "label": "Custom inquiry button label",
       "default": "Request a Custom Basket"
+    },
+    {
+      "type": "text",
+      "id": "request_heading",
+      "label": "Custom inquiry heading",
+      "default": "Looking for something custom?"
+    },
+    {
+      "type": "richtext",
+      "id": "request_body",
+      "label": "Custom inquiry description",
+      "default": "<p>Tell us about your occasion, budget, and delivery needs. We’ll confirm pricing and availability by email.</p>"
     },
     {
       "type": "url",
@@ -220,10 +228,15 @@
       "name": "Gift basket",
       "settings": [
         {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify product"
+        },
+        {
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Custom gift basket"
+          "default": "Gift basket"
         },
         {
           "type": "richtext",
@@ -292,12 +305,6 @@
           "type": "text",
           "id": "alt",
           "label": "Image description"
-        },
-        {
-          "type": "text",
-          "id": "cta_label",
-          "label": "Inquiry button",
-          "default": "Inquire for Pricing"
         }
       ]
     }

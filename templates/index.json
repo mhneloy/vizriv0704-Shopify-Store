@@ -280,8 +280,7 @@
             "title": "Give Comfort, Share Faith",
             "body": "",
             "artwork": "basket-faith",
-            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon",
-            "cta_label": "Inquire for Pricing"
+            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon"
           }
         },
         "luxury": {
@@ -290,8 +289,7 @@
             "title": "A Little Holiday Luxury",
             "body": "",
             "artwork": "basket-luxury",
-            "alt": "A Little Holiday Luxury basket wrapped with a burgundy ribbon",
-            "cta_label": "Inquire for Pricing"
+            "alt": "A Little Holiday Luxury basket wrapped with a burgundy ribbon"
           }
         },
         "cheer": {
@@ -300,8 +298,7 @@
             "title": "Christmas Cheer",
             "body": "",
             "artwork": "basket-cheer",
-            "alt": "Christmas Cheer gift basket with a festive reindeer container",
-            "cta_label": "Inquire for Pricing"
+            "alt": "Christmas Cheer gift basket with a festive reindeer container"
           }
         },
         "hope": {
@@ -310,8 +307,7 @@
             "title": "Faith & Hope",
             "body": "",
             "artwork": "basket-hope",
-            "alt": "Faith and Hope gift basket with a gold bow",
-            "cta_label": "Inquire for Pricing"
+            "alt": "Faith and Hope gift basket with a gold bow"
           }
         }
       },
@@ -326,7 +322,7 @@
         "anchor": "gift-baskets",
         "eyebrow": "Thoughtfully Curated",
         "heading": "Give Comfort. Share Faith.",
-        "body": "<p>Celebrate meaningful moments with a custom gift basket, thoughtfully arranged for the occasion. Each basket is custom made and pricing varies.</p>",
+        "body": "<p>Shop our curated gift baskets and send something special for a meaningful moment.</p>",
         "alignment": "center",
         "palette": "burgundy",
         "max_width": 1320,
