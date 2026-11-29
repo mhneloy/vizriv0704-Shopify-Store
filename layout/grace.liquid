@@ -29,6 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     {{ 'grace.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'grace.js' | asset_url }}" defer></script>
+    <script src="{{ 'grace-cart.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
   <body class="grace">
@@ -36,5 +37,6 @@
     {% section 'grace-header' %}
     <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
     {% section 'grace-footer' %}
+    {% section 'grace-cart-drawer' %}
   </body>
 </html>

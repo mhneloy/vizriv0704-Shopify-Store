@@ -13,7 +13,12 @@
       {% render 'grace-image', image: section.settings.logo, artwork: 'logo', alt: 'Created by Grace Designs', sizes: '(max-width: 767px) 112px, 142px', eager: true %}
     </a>
     <nav class="grace-desktop-nav" aria-label="Main navigation">{% render 'grace-nav' %}</nav>
-    <a class="grace-button grace-header-cta" href="{{ section.settings.cta_url | default: '#collection' }}">{{ section.settings.cta_label | escape }}</a>
+    <div class="grace-header-actions">
+      <a class="grace-button grace-header-cta" href="{{ section.settings.cta_url | default: '#collection' }}">{{ section.settings.cta_label | escape }}</a>
+      <a class="grace-header-cart" href="{{ routes.cart_url }}" data-grace-cart-open aria-haspopup="dialog" aria-controls="GraceCartDrawer">
+        Cart <span data-grace-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
   </div>
 </header>
 

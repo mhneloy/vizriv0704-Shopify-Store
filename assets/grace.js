@@ -1,24 +1,6 @@
 (() => {
   let activeInquiry;
 
-  function formatMoney(cents, currency) {
-    return new Intl.NumberFormat(document.documentElement.lang || 'en-US', {
-      style: 'currency',
-      currency
-    }).format(cents / 100);
-  }
-
-  function readProduct(card) {
-    const variant = card.querySelector('[data-grace-variant]')?.selectedOptions[0];
-    const amount = variant?.dataset.price || card.dataset.price;
-    return {
-      title: card.dataset.title,
-      variant: variant?.dataset.label || '',
-      price: amount === '' ? null : Number(amount),
-      currency: card.dataset.currency
-    };
-  }
-
   function configureForm(form, details = {}) {
     for (const field of form.querySelectorAll('[data-grace-field]')) {
       field.value = details[field.dataset.graceField] || '';
@@ -32,7 +14,6 @@
     form.querySelector('[data-grace-fields="general"] input').disabled = isInquiry;
     basketFields.hidden = basketFields.disabled = details.kind !== 'Custom basket';
     deliveryFields.hidden = deliveryFields.disabled = !isInquiry;
-    form.querySelector('textarea').required = details.kind !== 'Product order';
     form.querySelector('[data-grace-submit]').textContent = isInquiry ? 'Send Inquiry' : 'Send Message';
   }
 
@@ -47,19 +28,9 @@
     const home = contact.querySelector('[data-grace-form-home]');
     const form = home.querySelector('.grace-form');
     if (!form) return false;
-    const isBasket = details.kind === 'Custom basket';
-    drawer.querySelector('[data-grace-drawer-title]').textContent = isBasket ? 'Custom basket inquiry' : 'Order inquiry';
-    drawer.querySelector('[data-grace-drawer-notice]').textContent = isBasket
-      ? 'We’ll confirm pricing, availability and delivery details before payment.'
-      : 'We’ll confirm availability, shipping and any applicable taxes before sending payment instructions.';
     const summary = drawer.querySelector('[data-grace-summary]');
     summary.hidden = false;
-    summary.querySelector('[data-grace-selection]').textContent = isBasket
-      ? details.basket
-      : [details.title, details.variant, 'Quantity ' + details.quantity].filter(Boolean).join(' · ');
-    const subtotal = summary.querySelector('[data-grace-subtotal]');
-    subtotal.hidden = !details.subtotal;
-    subtotal.textContent = details.subtotal ? 'Merchandise subtotal ' + details.subtotal : '';
+    summary.querySelector('[data-grace-selection]').textContent = details.basket;
 
     configureForm(form, details);
     drawer.querySelector('[data-grace-form-target]').append(form);
@@ -106,12 +77,11 @@
         details = null;
       }
 
-      if (details && feedback.dataset.graceFeedback === 'error') {
-        const trigger = details.triggerId
-          ? document.getElementById(details.triggerId)?.querySelector('[data-grace-inquiry]')
-          : null;
+      if (details?.kind === 'Custom basket' && feedback.dataset.graceFeedback === 'error') {
+        const trigger = [...document.querySelectorAll('[data-grace-inquiry="basket"]')]
+          .find(link => link.dataset.basket === details.basket);
         openInquiry(form.closest('[data-grace-contact]'), details, trigger);
-      } else if (details) {
+      } else if (details?.kind === 'Custom basket') {
         feedback.textContent = 'Your inquiry was sent. We’ll reply by email.';
       }
       setInquiryState(form);
@@ -132,39 +102,13 @@
       activeInquiry.drawer.close();
       return;
     }
-    const trigger = event.target.closest('[data-grace-inquiry]');
+    const trigger = event.target.closest('[data-grace-inquiry="basket"]');
     if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const contact = document.getElementById(trigger.hash.slice(1));
     if (!contact?.matches('[data-grace-contact]')) return;
 
-    let details = { kind: 'Custom basket', basket: trigger.dataset.basket };
-    if (trigger.dataset.graceInquiry === 'product') {
-      const card = trigger.closest('[data-grace-product]');
-      const quantity = card.querySelector('[data-grace-quantity]');
-      if (!quantity.reportValidity()) {
-        event.preventDefault();
-        return;
-      }
-      const selected = readProduct(card);
-      details = {
-        kind: 'Product order',
-        title: selected.title,
-        variant: selected.variant,
-        quantity: quantity.value,
-        subtotal: Number.isFinite(selected.price) ? formatMoney(selected.price * quantity.valueAsNumber, selected.currency) : '',
-        triggerId: card.id
-      };
-    }
+    const details = { kind: 'Custom basket', basket: trigger.dataset.basket };
     if (openInquiry(contact, details, trigger)) event.preventDefault();
-  });
-
-  document.addEventListener('change', (event) => {
-    if (!event.target.matches('[data-grace-variant]')) return;
-    const card = event.target.closest('[data-grace-product]');
-    const selected = readProduct(card);
-    if (Number.isFinite(selected.price)) {
-      card.querySelector('[data-grace-unit-price]').textContent = formatMoney(selected.price, selected.currency);
-    }
   });
 
   document.addEventListener('keydown', (event) => {

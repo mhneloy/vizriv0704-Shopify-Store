@@ -95,6 +95,7 @@
           "settings": {
             "title": "Natural Soaps",
             "category": "Natural Soaps",
+            "product": "natural-soaps",
             "price_cents": 599,
             "body": "<p>Bring a little care to your daily routine with our natural soap collection. Choose your favorite from three varieties.</p>",
             "anchor": "soaps",
@@ -109,6 +110,7 @@
           "settings": {
             "title": "Scented Sachet Gift Set",
             "category": "Scented Sachets",
+            "product": "scented-sachet-gift-set",
             "price_cents": 2999,
             "body": "<p>A graceful touch of fragrance for your favorite spaces, beautifully presented for gifting.</p>",
             "anchor": "sachets",
@@ -122,6 +124,7 @@
           "settings": {
             "title": "ARMOR Men’s Fragrance",
             "category": "Fragrances",
+            "product": "armor-mens-fragrance",
             "price_cents": 1999,
             "body": "<p>Strength in every scent. Discover ARMOR, a fragrance with a confident, refined presence.</p>",
             "anchor": "armor",
@@ -134,6 +137,7 @@
           "settings": {
             "title": "GRACEY Women’s Fragrance",
             "category": "Fragrances",
+            "product": "gracey-womens-fragrance",
             "price_cents": 1999,
             "body": "<p>A graceful finishing touch for everyday moments and special occasions.</p>",
             "anchor": "gracey",
@@ -256,15 +260,15 @@
         "send": {
           "type": "step",
           "settings": {
-            "title": "Send your order details.",
-            "body": "<p>We’ll reply with payment instructions once your total is confirmed.</p>"
+            "title": "Review your cart.",
+            "body": "<p>Choose Order Now to add your item, then leave an optional message for your order.</p>"
           }
         },
         "complete": {
           "type": "step",
           "settings": {
-            "title": "Complete payment.",
-            "body": "<p>We’ll follow up with your order confirmation.</p>"
+            "title": "Check out securely.",
+            "body": "<p>Enter your contact and delivery details, then pay through Shopify checkout.</p>"
           }
         }
       },

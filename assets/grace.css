@@ -129,7 +129,17 @@ html.grace-dialog-open {
 .grace-desktop-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); }
 .grace-desktop-nav a, .grace-mobile-nav a { display: flex; min-height: 44px; align-items: center; font-size: .875rem; text-decoration: none; white-space: nowrap; }
 .grace-desktop-nav a:hover, .grace-mobile-nav a:hover { text-decoration: underline; }
-.grace-header-cta { justify-self: end; }
+.grace-header-actions { display: flex; align-items: center; justify-self: end; gap: 14px; }
+.grace-header-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.grace-header-cart span { min-width: 1.5em; padding: 0 .3em; background: var(--champagne); text-align: center; }
 .grace-mobile-nav { display: none; }
 
 .grace-hero-grid { display: grid; grid-template-columns: 46% 54%; min-height: 620px; }
@@ -185,7 +195,10 @@ html.grace-dialog-open {
 .grace-product h3 { margin-block: 9px 8px; }
 .grace-product .grace-price { font-weight: 650; }
 .grace-product .grace-richtext { margin-block: 10px 18px; font-size: .9375rem; }
-.grace-product-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-block: auto 12px; }
+.grace-product-form { display: grid; gap: 12px; margin-top: auto; }
+.grace-product-form p { font-size: .875rem; }
+.grace-product-form .grace-button:disabled { opacity: .6; cursor: default; }
+.grace-product-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
 .grace-product-controls > div:has(select) { flex: 1 0 120px; }
 .grace-product-controls input { width: 5rem; }
 .grace-product-controls label, .grace-form label { display: block; margin-block-end: 4px; font-size: .875rem; font-weight: 600; }
@@ -289,6 +302,25 @@ html.grace-dialog-open {
 .grace-inquiry-summary { margin-block: 16px; padding: 12px; background: var(--champagne); font-weight: 600; }
 .grace-drawer .grace-form { margin-top: 18px; }
 
+.grace-cart-form { display: grid; gap: 16px; margin-block: 18px; }
+.grace .grace-cart-status:not(:empty) { margin-top: 14px; }
+.grace .grace-cart-error { margin-top: 14px; padding: 12px; color: var(--burgundy); background: #fae9e8; }
+.grace-cart-items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.grace-cart-item { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.grace-cart-item-title { font-weight: 650; }
+.grace-cart-item > div { min-width: 0; overflow-wrap: anywhere; }
+.grace-cart-item a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+.grace-cart-image { width: clamp(42px, 12vw, 72px); aspect-ratio: 1; object-fit: contain; flex: none; background: var(--white); }
+.grace .grace-cart-line-price { margin-inline-start: auto; white-space: nowrap; }
+.grace-cart-total { display: flex; justify-content: space-between; gap: 12px; padding: 12px; background: var(--champagne); }
+.grace-cart-form label { display: block; margin-bottom: 4px; font-weight: 600; }
+.grace-cart-form label span, .grace-cart-terms, .grace-cart-page-link { font-size: .875rem; }
+.grace-cart-form textarea { display: block; resize: vertical; }
+.grace .grace-cart-checkout { min-height: 48px; background: var(--ink); font-weight: 600; }
+.grace .grace-cart-checkout:hover { background: var(--paper); }
+.grace .grace-cart-checkout:disabled { opacity: .6; cursor: wait; }
+.grace-cart-page-link { display: inline-flex; align-items: center; min-height: 44px; }
+
 .grace-footer { padding-block: 40px 16px; border-top: 1px solid var(--rule); background: var(--white); }
 .grace-footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--gap); align-items: start; }
 .grace-footer .grace-richtext { margin-top: 10px; max-width: 34ch; }
@@ -308,6 +340,7 @@ html.grace-dialog-open {
   .grace-header-inner { gap: 12px; }
   .grace-desktop-nav { gap: 12px; }
   .grace-brand { width: 125px; }
+  .grace-header-cta { display: none; }
 }
 
 @media (max-width: 767px) {

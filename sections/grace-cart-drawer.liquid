@@ -1,0 +1,51 @@
+<dialog id="GraceCartDrawer" class="grace-drawer grace-cart-drawer" aria-labelledby="GraceCartTitle"
+  data-grace-cart data-section-id="{{ section.id }}" data-change-url="{{ routes.cart_change_url }}">
+  <div class="grace-drawer-inner">
+    <div class="grace-drawer-header">
+      <h2 id="GraceCartTitle">Your Cart</h2>
+      <button class="grace-close" type="button" aria-label="Close cart" data-grace-cart-close autofocus>&times;</button>
+    </div>
+    <p class="grace-cart-status" role="status" data-grace-cart-status></p>
+    <p class="grace-cart-error" role="alert" data-grace-cart-error hidden></p>
+    <a class="grace-cart-page-link" href="{{ routes.cart_url }}" data-grace-cart-fallback hidden>View cart page</a>
+    <div data-grace-cart-content data-count="{{ cart.item_count }}">
+      <form class="grace-cart-form" action="{{ routes.cart_url }}" method="post">
+        {% if cart.item_count == 0 %}
+          <p>Your cart is empty.</p>
+        {% else %}
+          <ul class="grace-cart-items" role="list">
+            {% for item in cart.items %}
+              <li class="grace-cart-item">
+                {% if item.image != blank %}
+                  {{ item.image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '72px', alt: '', loading: 'lazy', class: 'grace-cart-image' }}
+                {% endif %}
+                <div>
+                  <p class="grace-cart-item-title">{{ item.product.title | escape }}</p>
+                  {% unless item.product.has_only_default_variant %}
+                    <p>{{ item.variant.title | escape }}</p>
+                  {% endunless %}
+                  <p>Quantity {{ item.quantity }}</p>
+                  <a href="{{ item.url_to_remove }}" data-grace-cart-remove="{{ item.key | escape }}"
+                    aria-label="Remove {{ item.title | escape }}">Remove</a>
+                </div>
+                <p class="grace-cart-line-price">{{ item.final_line_price | money_with_currency }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="grace-cart-total">
+            <span>Estimated total</span>
+            <strong>{{ cart.total_price | money_with_currency }}</strong>
+          </div>
+        {% endif %}
+        <div {% if cart.item_count == 0 %}hidden{% endif %}>
+          <label for="GraceCartNote">Message for your order <span>(optional)</span></label>
+          <textarea id="GraceCartNote" name="note" rows="4" data-grace-cart-note>{{ cart.note | escape }}</textarea>
+        </div>
+        {% if cart.item_count > 0 %}
+          <p class="grace-cart-terms">Shipping and any applicable taxes are shown at checkout.</p>
+          <input class="grace-button grace-cart-checkout" type="submit" name="checkout" value="Checkout">
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</dialog>
