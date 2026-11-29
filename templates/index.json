@@ -1,13 +1,17 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "grace",
   "sections": {
     "hero": {
       "type": "grace-hero",
-      "settings": {
-        "anchor": "home",
-        "artwork": "gracey",
-        "alt": "GRACEY fragrance bottle and box beside a candle"
-      },
       "blocks": {
         "thoughtful": {
           "type": "label",
@@ -32,48 +36,67 @@
         "thoughtful",
         "faith",
         "fragrance"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "home",
+        "eyebrow": "Handcrafted Gifts & Lifestyle",
+        "heading": "Created with Grace. Gifted with Love.",
+        "body": "<p>Discover thoughtful gifts, beautiful fragrances and everyday essentials, thoughtfully presented for the moments that matter.</p>",
+        "alignment": "left",
+        "palette": "ivory",
+        "max_width": 1320,
+        "padding": 0,
+        "padding_mobile": 0,
+        "artwork": "gracey",
+        "alt": "GRACEY fragrance bottle and box beside a candle",
+        "cta_label": "Explore Our Collection",
+        "cta_url": "",
+        "secondary_label": "Custom Gift Baskets",
+        "secondary_url": ""
+      }
     },
     "collection": {
       "type": "grace-collections",
-      "settings": {
-        "anchor": "collection"
-      },
       "blocks": {
         "soaps": {
           "type": "category",
           "settings": {
             "title": "Natural Soaps",
-            "anchor": "soaps",
             "artwork": "soaps",
-            "alt": "Natural soap bars arranged with lavender"
+            "alt": "Natural soap bars arranged with lavender",
+            "anchor": "soaps",
+            "link": ""
           }
         },
         "fragrance": {
           "type": "category",
           "settings": {
             "title": "Fragrances",
-            "anchor": "fragrance",
             "artwork": "armor",
-            "alt": "ARMOR fragrance promotional image"
+            "alt": "ARMOR fragrance promotional image",
+            "anchor": "fragrance",
+            "link": ""
           }
         },
         "sachets": {
           "type": "category",
           "settings": {
             "title": "Scented Sachets",
-            "anchor": "sachets",
             "artwork": "sachets",
-            "alt": "Fragrant sachets in gift packaging"
+            "alt": "Fragrant sachets in gift packaging",
+            "anchor": "sachets",
+            "link": ""
           }
         },
         "baskets": {
           "type": "category",
           "settings": {
             "title": "Custom Gift Baskets",
-            "anchor": "gift-baskets",
             "artwork": "basket-luxury",
-            "alt": "A Little Holiday Luxury gift basket"
+            "alt": "A Little Holiday Luxury gift basket",
+            "anchor": "gift-baskets",
+            "link": ""
           }
         }
       },
@@ -82,67 +105,93 @@
         "fragrance",
         "sachets",
         "baskets"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "collection",
+        "eyebrow": "The Collection",
+        "heading": "Little Luxuries, Meaningful Gifts.",
+        "body": "<p>Find something special for yourself or someone you love.</p>",
+        "alignment": "center",
+        "palette": "ivory",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "",
+        "cta_url": ""
+      }
     },
     "products": {
       "type": "grace-products",
-      "settings": {
-        "anchor": "products"
-      },
       "blocks": {
         "soaps": {
           "type": "product",
           "settings": {
+            "product": "natural-soap",
             "title": "Natural Soaps",
             "category": "Natural Soaps",
-            "product": "natural-soaps",
             "price_cents": 599,
             "body": "<p>Bring a little care to your daily routine with our natural soap collection. Choose your favorite from three varieties.</p>",
-            "anchor": "soaps",
             "artwork": "soaps",
             "alt": "Natural soap bars arranged with lavender",
+            "anchor": "soaps",
+            "confirm_variants": true,
             "variant_label": "Variety",
-            "fallback_variants": "Lavender, Turmeric, Oatmeal"
+            "fallback_variants": "Lavender, Turmeric, Oatmeal",
+            "order_label": "Order Now"
           }
         },
         "sachets": {
           "type": "product",
           "settings": {
+            "product": "fragrant-sachets-gift-set",
             "title": "Scented Sachet Gift Set",
             "category": "Scented Sachets",
-            "product": "scented-sachet-gift-set",
             "price_cents": 2999,
             "body": "<p>A graceful touch of fragrance for your favorite spaces, beautifully presented for gifting.</p>",
-            "anchor": "sachets",
             "artwork": "sachets",
             "alt": "Scented sachet gift set with floral sachets",
-            "confirm_variants": false
+            "anchor": "sachets",
+            "confirm_variants": false,
+            "variant_label": "Variety",
+            "fallback_variants": "",
+            "order_label": "Order Now"
           }
         },
         "armor": {
           "type": "product",
           "settings": {
+            "product": "armor-the-essence-of-strength",
             "title": "ARMOR Men’s Fragrance",
             "category": "Fragrances",
-            "product": "armor-mens-fragrance",
             "price_cents": 1999,
             "body": "<p>Strength in every scent. Discover ARMOR, a fragrance with a confident, refined presence.</p>",
-            "anchor": "armor",
             "artwork": "armor",
-            "alt": "ARMOR fragrance bottle against a dark background"
+            "alt": "ARMOR fragrance bottle against a dark background",
+            "anchor": "armor",
+            "confirm_variants": true,
+            "variant_label": "Variety",
+            "fallback_variants": "",
+            "order_label": "Order Now"
           }
         },
         "gracey": {
           "type": "product",
           "settings": {
+            "product": "gracey-classic-and-elegant",
             "title": "GRACEY Women’s Fragrance",
             "category": "Fragrances",
-            "product": "gracey-womens-fragrance",
             "price_cents": 1999,
             "body": "<p>A graceful finishing touch for everyday moments and special occasions.</p>",
-            "anchor": "gracey",
             "artwork": "gracey",
-            "alt": "GRACEY fragrance bottle and its black box"
+            "alt": "GRACEY fragrance bottle and its black box",
+            "anchor": "gracey",
+            "confirm_variants": true,
+            "variant_label": "Variety",
+            "fallback_variants": "",
+            "order_label": "Order Now"
           }
         }
       },
@@ -151,13 +200,26 @@
         "sachets",
         "armor",
         "gracey"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "products",
+        "eyebrow": "",
+        "heading": "Discover Your Favorites.",
+        "body": "",
+        "alignment": "center",
+        "palette": "white",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "",
+        "cta_url": ""
+      }
     },
     "fragrance": {
       "type": "grace-fragrance",
-      "settings": {
-        "anchor": "fragrance"
-      },
       "blocks": {
         "armor": {
           "type": "feature",
@@ -165,11 +227,11 @@
             "title": "ARMOR",
             "eyebrow": "Men’s Fragrance",
             "body": "<p>A confident, refined presence.</p>",
-            "tone": "charcoal",
-            "anchor": "armor",
-            "cta_label": "Discover ARMOR",
             "artwork": "armor",
-            "alt": "ARMOR fragrance bottle in the original promotional artwork"
+            "alt": "ARMOR fragrance bottle in the original promotional artwork",
+            "tone": "charcoal",
+            "cta_label": "Discover ARMOR",
+            "anchor": "armor"
           }
         },
         "gracey": {
@@ -178,55 +240,76 @@
             "title": "GRACEY",
             "eyebrow": "Women’s Fragrance",
             "body": "<p>A graceful finishing touch for everyday moments and special occasions.</p>",
-            "tone": "champagne",
-            "anchor": "gracey",
-            "cta_label": "Discover GRACEY",
             "artwork": "gracey",
-            "alt": "GRACEY fragrance and packaging on a warm vanity"
+            "alt": "GRACEY fragrance and packaging on a warm vanity",
+            "tone": "champagne",
+            "cta_label": "Discover GRACEY",
+            "anchor": "gracey"
           }
         }
       },
       "block_order": [
         "armor",
         "gracey"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "fragrance",
+        "eyebrow": "Fragrance",
+        "heading": "Find Your Signature Scent.",
+        "body": "",
+        "alignment": "center",
+        "palette": "ivory",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "",
+        "cta_url": ""
+      }
     },
     "baskets": {
       "type": "grace-gift-baskets",
-      "settings": {
-        "anchor": "gift-baskets"
-      },
       "blocks": {
         "faith": {
           "type": "basket",
           "settings": {
             "title": "Give Comfort, Share Faith",
+            "body": "",
             "artwork": "basket-faith",
-            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon"
+            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon",
+            "cta_label": "Inquire for Pricing"
           }
         },
         "luxury": {
           "type": "basket",
           "settings": {
             "title": "A Little Holiday Luxury",
+            "body": "",
             "artwork": "basket-luxury",
-            "alt": "A Little Holiday Luxury basket wrapped with a burgundy ribbon"
+            "alt": "A Little Holiday Luxury basket wrapped with a burgundy ribbon",
+            "cta_label": "Inquire for Pricing"
           }
         },
         "cheer": {
           "type": "basket",
           "settings": {
             "title": "Christmas Cheer",
+            "body": "",
             "artwork": "basket-cheer",
-            "alt": "Christmas Cheer gift basket with a festive reindeer container"
+            "alt": "Christmas Cheer gift basket with a festive reindeer container",
+            "cta_label": "Inquire for Pricing"
           }
         },
         "hope": {
           "type": "basket",
           "settings": {
             "title": "Faith & Hope",
+            "body": "",
             "artwork": "basket-hope",
-            "alt": "Faith and Hope gift basket with a gold bow"
+            "alt": "Faith and Hope gift basket with a gold bow",
+            "cta_label": "Inquire for Pricing"
           }
         }
       },
@@ -235,26 +318,51 @@
         "luxury",
         "cheer",
         "hope"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "gift-baskets",
+        "eyebrow": "Thoughtfully Curated",
+        "heading": "Give Comfort. Share Faith.",
+        "body": "<p>Celebrate meaningful moments with a custom gift basket, thoughtfully arranged for the occasion. Each basket is custom made and pricing varies.</p>",
+        "alignment": "center",
+        "palette": "burgundy",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "Request a Custom Basket",
+        "cta_url": ""
+      }
     },
     "story": {
       "type": "grace-story",
       "settings": {
+        "enabled": true,
         "anchor": "our-story",
+        "eyebrow": "Our Story",
+        "heading": "Thoughtfully Created. Meaningfully Given.",
+        "body": "<p>Created by Grace Designs is a handcrafted gift and lifestyle business offering thoughtful gifts, custom creations and fragrances. Our collection brings together everyday essentials and faith-inspired finds for meaningful moments.</p>",
+        "alignment": "left",
+        "palette": "ivory",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
         "artwork": "packaging",
-        "alt": "Gift box tied with gold ribbon"
+        "alt": "Gift box tied with gold ribbon",
+        "cta_label": "",
+        "cta_url": ""
       }
     },
     "order": {
       "type": "grace-order",
-      "settings": {
-        "anchor": "how-to-order"
-      },
       "blocks": {
         "choose": {
           "type": "step",
           "settings": {
-            "title": "Choose your favorite product."
+            "title": "Choose your favorite product.",
+            "body": ""
           }
         },
         "send": {
@@ -276,12 +384,43 @@
         "choose",
         "send",
         "complete"
-      ]
+      ],
+      "settings": {
+        "enabled": true,
+        "anchor": "how-to-order",
+        "eyebrow": "How to Order",
+        "heading": "A Simple Way to Shop.",
+        "body": "<p>Shop the collection through Shopify checkout. Contact us for custom basket pricing.</p>",
+        "alignment": "center",
+        "palette": "champagne",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "",
+        "cta_url": "",
+        "show_payment": false
+      }
     },
     "contact": {
       "type": "grace-contact",
       "settings": {
-        "anchor": "contact"
+        "enabled": true,
+        "anchor": "contact",
+        "eyebrow": "Contact",
+        "heading": "We’d Love to Hear from You.",
+        "body": "<p>Have a question or looking for a custom gift? Get in touch and tell us what you have in mind.</p>",
+        "alignment": "left",
+        "palette": "white",
+        "max_width": 1320,
+        "padding": 88,
+        "padding_mobile": 48,
+        "artwork": "none",
+        "alt": "",
+        "cta_label": "",
+        "cta_url": "",
+        "email": "createdbygracedesigns@gmail.com"
       }
     }
   },
