@@ -1,0 +1,5 @@
+{% if settings.cta_label != blank and settings.cta_url != blank %}
+  <div class="grace-section-action">
+    <a class="grace-button grace-button--outline" href="{{ settings.cta_url }}">{{ settings.cta_label | escape }}</a>
+  </div>
+{% endif %}

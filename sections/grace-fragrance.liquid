@@ -1,0 +1,334 @@
+{% if section.settings.enabled %}
+  <section {% render 'grace-section-attributes', section: section %}>
+    <div class="grace-wrap">
+      {% render 'grace-heading', settings: section.settings %}
+      {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-section-image', sizes: '(max-width: 767px) 100vw, 80vw' %}
+      <div class="grace-fragrance-grid">
+        {% for block in section.blocks %}
+          <article class="grace-fragrance-panel grace-fragrance-panel--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+            {% render 'grace-image', image: block.settings.image, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-fragrance-image', sizes: '(max-width: 767px) 100vw, 50vw' %}
+            <div class="grace-fragrance-copy">
+              {% if block.settings.eyebrow != blank %}<p class="grace-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h3>{{ block.settings.title | escape }}</h3>
+              {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
+              {% if block.settings.cta_label != blank and block.settings.anchor != blank %}
+                <a class="grace-button grace-button--outline" href="#{{ block.settings.anchor | handleize }}">{{ block.settings.cta_label | escape }}</a>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      {% render 'grace-section-action', settings: section.settings %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Grace fragrance",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Navigation anchor"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Fragrance"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Signature Scent."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Color palette",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "forest",
+          "label": "Forest"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "default": 1320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "select",
+      "id": "artwork",
+      "label": "Supplied artwork",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "gracey",
+          "label": "GRACEY"
+        },
+        {
+          "value": "armor",
+          "label": "ARMOR"
+        },
+        {
+          "value": "soaps",
+          "label": "Natural Soaps"
+        },
+        {
+          "value": "sachets",
+          "label": "Sachet Gift Set"
+        },
+        {
+          "value": "packaging",
+          "label": "Gift packaging"
+        },
+        {
+          "value": "basket-faith",
+          "label": "Give Comfort, Share Faith"
+        },
+        {
+          "value": "basket-luxury",
+          "label": "A Little Holiday Luxury"
+        },
+        {
+          "value": "basket-cheer",
+          "label": "Christmas Cheer"
+        },
+        {
+          "value": "basket-hope",
+          "label": "Faith & Hope"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Fragrance panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fragrance"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "select",
+          "id": "artwork",
+          "label": "Supplied artwork",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "gracey",
+              "label": "GRACEY"
+            },
+            {
+              "value": "armor",
+              "label": "ARMOR"
+            },
+            {
+              "value": "soaps",
+              "label": "Natural Soaps"
+            },
+            {
+              "value": "sachets",
+              "label": "Sachet Gift Set"
+            },
+            {
+              "value": "packaging",
+              "label": "Gift packaging"
+            },
+            {
+              "value": "basket-faith",
+              "label": "Give Comfort, Share Faith"
+            },
+            {
+              "value": "basket-luxury",
+              "label": "A Little Holiday Luxury"
+            },
+            {
+              "value": "basket-cheer",
+              "label": "Christmas Cheer"
+            },
+            {
+              "value": "basket-hope",
+              "label": "Faith & Hope"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Panel color",
+          "options": [
+            {
+              "value": "charcoal",
+              "label": "Charcoal"
+            },
+            {
+              "value": "champagne",
+              "label": "Champagne"
+            }
+          ],
+          "default": "champagne"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button label"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Product anchor"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Grace fragrance"
+    }
+  ]
+}
+{% endschema %}

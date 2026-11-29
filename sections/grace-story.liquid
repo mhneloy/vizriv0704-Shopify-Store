@@ -1,0 +1,209 @@
+{% if section.settings.enabled %}
+  <section {% render 'grace-section-attributes', section: section %}>
+    <div class="grace-wrap grace-story">
+      {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-story-image', sizes: '(max-width: 767px) 100vw, 50vw' %}
+      <div class="grace-story-copy">
+        {% render 'grace-heading', settings: section.settings %}
+        {% render 'grace-section-action', settings: section.settings %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Grace story",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Navigation anchor"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Thoughtfully Created. Meaningfully Given."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Description",
+      "default": "<p>Created by Grace Designs is a handcrafted gift and lifestyle business offering thoughtful gifts, custom creations and fragrances. Our collection brings together everyday essentials and faith-inspired finds for meaningful moments.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Color palette",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "forest",
+          "label": "Forest"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "default": 1320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "select",
+      "id": "artwork",
+      "label": "Supplied artwork",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "gracey",
+          "label": "GRACEY"
+        },
+        {
+          "value": "armor",
+          "label": "ARMOR"
+        },
+        {
+          "value": "soaps",
+          "label": "Natural Soaps"
+        },
+        {
+          "value": "sachets",
+          "label": "Sachet Gift Set"
+        },
+        {
+          "value": "packaging",
+          "label": "Gift packaging"
+        },
+        {
+          "value": "basket-faith",
+          "label": "Give Comfort, Share Faith"
+        },
+        {
+          "value": "basket-luxury",
+          "label": "A Little Holiday Luxury"
+        },
+        {
+          "value": "basket-cheer",
+          "label": "Christmas Cheer"
+        },
+        {
+          "value": "basket-hope",
+          "label": "Faith & Hope"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Grace story"
+    }
+  ]
+}
+{% endschema %}

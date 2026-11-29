@@ -1,0 +1,11 @@
+{% for block in section.blocks %}
+  {% render block %}
+{% endfor %}
+{% schema %}
+{
+  "name": "Grace app blocks",
+  "blocks": [{ "type": "@app" }],
+  "enabled_on": { "templates": ["index"] },
+  "presets": [{ "name": "Grace app blocks" }]
+}
+{% endschema %}

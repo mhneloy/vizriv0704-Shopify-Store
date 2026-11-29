@@ -1,0 +1,65 @@
+<footer class="grace-footer">
+  <div class="grace-wrap">
+    <div class="grace-footer-main">
+      <div>
+        <a class="grace-brand" href="#home" aria-label="Created by Grace Designs home">
+          {% render 'grace-image', image: section.settings.logo, artwork: 'logo', alt: 'Created by Grace Designs', sizes: '142px' %}
+        </a>
+        {% if section.settings.body != blank %}<div class="grace-richtext">{{ section.settings.body }}</div>{% endif %}
+      </div>
+      <nav aria-label="Footer navigation">{% render 'grace-nav' %}</nav>
+      <div class="grace-footer-links">
+        {% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>{% endif %}
+        {% for block in section.blocks %}
+          {% if block.settings.label != blank and block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <p class="grace-copyright">&copy; {{ 'now' | date: '%Y' }} Created by Grace Designs</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Grace footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Brand logo"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Description",
+      "default": "<p>Handcrafted gifts, beautiful fragrances and faith-inspired finds for meaningful moments.</p>"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "createdbygracedesigns@gmail.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Social or policy link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Destination"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,251 @@
+{% if section.settings.enabled %}
+  <section {% render 'grace-section-attributes', section: section, class: 'grace-hero' %}>
+    <div class="grace-wrap grace-hero-grid">
+      <div class="grace-hero-copy">
+        {% if section.settings.eyebrow != blank %}<p class="grace-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+        <h1>{{ section.settings.heading | escape }}</h1>
+        {% if section.settings.body != blank %}<div class="grace-richtext">{{ section.settings.body }}</div>{% endif %}
+        <div class="grace-actions">
+          {% if section.settings.cta_label != blank %}
+            <a class="grace-button" href="{{ section.settings.cta_url | default: '#collection' }}">{{ section.settings.cta_label | escape }}</a>
+          {% endif %}
+          {% if section.settings.secondary_label != blank %}
+            <a class="grace-button grace-button--outline" href="{{ section.settings.secondary_url | default: '#gift-baskets' }}">{{ section.settings.secondary_label | escape }}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-hero-image', sizes: '(max-width: 767px) 100vw, 54vw', eager: true %}
+    </div>
+    {% if section.blocks.size > 0 %}
+      <ul class="grace-wrap grace-hero-labels" role="list">
+        {% for block in section.blocks %}
+          <li {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Grace hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Navigation anchor"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Handcrafted Gifts & Lifestyle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Created with Grace. Gifted with Love."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Description",
+      "default": "<p>Discover thoughtful gifts, beautiful fragrances and everyday essentials, thoughtfully presented for the moments that matter.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Color palette",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "forest",
+          "label": "Forest"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "default": 1320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "select",
+      "id": "artwork",
+      "label": "Supplied artwork",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "gracey",
+          "label": "GRACEY"
+        },
+        {
+          "value": "armor",
+          "label": "ARMOR"
+        },
+        {
+          "value": "soaps",
+          "label": "Natural Soaps"
+        },
+        {
+          "value": "sachets",
+          "label": "Sachet Gift Set"
+        },
+        {
+          "value": "packaging",
+          "label": "Gift packaging"
+        },
+        {
+          "value": "basket-faith",
+          "label": "Give Comfort, Share Faith"
+        },
+        {
+          "value": "basket-luxury",
+          "label": "A Little Holiday Luxury"
+        },
+        {
+          "value": "basket-cheer",
+          "label": "Christmas Cheer"
+        },
+        {
+          "value": "basket-hope",
+          "label": "Faith & Hope"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Explore Our Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button",
+      "default": "Custom Gift Baskets"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Second button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "label",
+      "name": "Editorial label",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Thoughtful Gifting"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Grace hero"
+    }
+  ]
+}
+{% endschema %}

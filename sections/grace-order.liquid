@@ -1,0 +1,287 @@
+{% if section.settings.enabled %}
+  <section {% render 'grace-section-attributes', section: section %}>
+    <div class="grace-wrap">
+      {% render 'grace-heading', settings: section.settings %}
+      {% render 'grace-image', image: section.settings.image, mobile_image: section.settings.mobile_image, artwork: section.settings.artwork, alt: section.settings.alt, class: 'grace-section-image', sizes: '(max-width: 767px) 100vw, 80vw' %}
+      <ol class="grace-order-steps">
+        {% for block in section.blocks %}
+          {% if block.type == 'step' %}
+            <li {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3>{{ block.settings.body }}</li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+      {% if section.settings.show_payment %}
+        <div class="grace-payments">
+          {% for block in section.blocks %}
+            {% if block.type == 'payment' and block.settings.enabled and block.settings.link != blank and block.settings.title != blank %}
+              <div class="grace-payment" {{ block.shopify_attributes }}>
+                <a class="grace-button grace-button--outline" href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>
+                {% if block.settings.qr != blank %}
+                  {% render 'grace-image', image: block.settings.qr, alt: block.settings.title, class: 'grace-payment-qr', sizes: '140px' %}
+                {% endif %}
+                {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% render 'grace-section-action', settings: section.settings %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Grace ordering",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Navigation anchor"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How to Order"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Simple Way to Shop."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Description",
+      "default": "<p>We confirm shipping and custom basket pricing before payment.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Color palette",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "forest",
+          "label": "Forest"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        }
+      ],
+      "default": "champagne"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "default": 1320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "select",
+      "id": "artwork",
+      "label": "Supplied artwork",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "gracey",
+          "label": "GRACEY"
+        },
+        {
+          "value": "armor",
+          "label": "ARMOR"
+        },
+        {
+          "value": "soaps",
+          "label": "Natural Soaps"
+        },
+        {
+          "value": "sachets",
+          "label": "Sachet Gift Set"
+        },
+        {
+          "value": "packaging",
+          "label": "Gift packaging"
+        },
+        {
+          "value": "basket-faith",
+          "label": "Give Comfort, Share Faith"
+        },
+        {
+          "value": "basket-luxury",
+          "label": "A Little Holiday Luxury"
+        },
+        {
+          "value": "basket-cheer",
+          "label": "Christmas Cheer"
+        },
+        {
+          "value": "basket-hope",
+          "label": "Faith & Hope"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show approved payment methods",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Order step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Choose your favorite product."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "payment",
+      "name": "Payment method",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Show this payment method",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Payment link label",
+          "default": "PayPal"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Approved payment URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "qr",
+          "label": "QR image for the same destination"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Payment instructions"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Grace ordering"
+    }
+  ]
+}
+{% endschema %}

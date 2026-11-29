@@ -1,0 +1,87 @@
+{%- liquid
+  assign source = image
+  if artwork == 'none'
+    assign artwork = nil
+  endif
+  if image == blank and mobile_image != blank
+    assign source = mobile_image
+  endif
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign alt_text = alt
+  if source.alt != blank
+    assign alt_text = source.alt
+  endif
+  assign widths = '320, 480, 640, 760, 960, 1200, 1440, 1800'
+-%}
+{%- if source != blank or artwork != blank -%}
+  <picture class="{{ class }}">
+    {%- if mobile_image != blank and image != blank -%}
+      <source media="(max-width: 767px)" sizes="{{ sizes }}" srcset="{{ mobile_image | image_url: width: 400 }} 400w, {{ mobile_image | image_url: width: 800 }} 800w, {{ mobile_image | image_url: width: 1200 }} 1200w">
+    {%- endif -%}
+    {%- if source != blank -%}
+      {{ source | image_url: width: 1800 | image_tag: widths: widths, sizes: sizes, alt: alt_text, loading: loading }}
+    {%- else -%}
+      {%- liquid
+        case artwork
+          when 'logo'
+            assign small = 220
+            assign width = 440
+            assign height = 226
+          when 'packaging'
+            assign small = 480
+            assign mid = 960
+            assign width = 1440
+            assign height = 1341
+          when 'soaps', 'armor'
+            assign small = 480
+            assign width = 960
+            assign height = 539
+          when 'sachets'
+            assign small = 480
+            assign width = 892
+            assign height = 505
+          when 'basket-faith'
+            assign small = 400
+            assign width = 760
+            assign height = 1353
+          when 'basket-luxury', 'basket-cheer', 'basket-hope'
+            assign small = 400
+            assign width = 760
+            assign height = 954
+            if artwork == 'basket-luxury'
+              assign height = 951
+            elsif artwork == 'basket-hope'
+              assign height = 953
+            endif
+          when 'gracey'
+            assign width = 395
+            assign height = 503
+        endcase
+        assign prefix = artwork | prepend: 'grace-'
+        assign name = prefix
+        if artwork != 'gracey'
+          assign name = prefix | append: '-' | append: width
+        endif
+        assign filename = name | append: '.jpg'
+      -%}
+      {%- if width != blank -%}
+        <img src="{{ filename | asset_url }}"
+          {% if small != blank %}
+            {% assign small_file = prefix | append: '-' | append: small | append: '.jpg' %}
+            srcset="{{ small_file | asset_url }} {{ small }}w,
+              {% if mid != blank %}
+                {% assign mid_file = prefix | append: '-' | append: mid | append: '.jpg' %}
+                {{ mid_file | asset_url }} {{ mid }}w,
+              {% endif %}
+              {{ filename | asset_url }} {{ width }}w"
+            sizes="{{ sizes }}"
+          {% endif %}
+          alt="{{ alt_text | escape }}" width="{{ width }}" height="{{ height }}" loading="{{ loading }}"
+          {% if eager %}fetchpriority="high"{% endif %}>
+      {%- endif -%}
+    {%- endif -%}
+  </picture>
+{%- endif -%}

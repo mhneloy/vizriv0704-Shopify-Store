@@ -1,0 +1,5 @@
+<header class="grace-section-heading">
+  {% if settings.eyebrow != blank %}<p class="grace-eyebrow">{{ settings.eyebrow | escape }}</p>{% endif %}
+  {% if settings.heading != blank %}<h2>{{ settings.heading | escape }}</h2>{% endif %}
+  {% if settings.body != blank %}<div class="grace-richtext">{{ settings.body }}</div>{% endif %}
+</header>

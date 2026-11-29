@@ -1,0 +1,4 @@
+{% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}
+data-palette="{{ section.settings.palette }}"
+class="grace-section grace-align-{{ section.settings.alignment }} {{ class }}"
+style="--section-width: {{ section.settings.max_width }}px; --section-padding: {{ section.settings.padding }}px; --section-padding-mobile: {{ section.settings.padding_mobile }}px"
