@@ -6,7 +6,9 @@
       <div class="grace-fragrance-grid">
         {% for block in section.blocks %}
           <article class="grace-fragrance-panel grace-fragrance-panel--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
-            {% render 'grace-image', image: block.settings.image, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-fragrance-image', sizes: '(max-width: 767px) 100vw, 50vw' %}
+            <div class="grace-fragrance-frame">
+              {% render 'grace-image', image: block.settings.image, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-fragrance-image', sizes: '(max-width: 767px) 100vw, 50vw' %}
+            </div>
             <div class="grace-fragrance-copy">
               {% if block.settings.eyebrow != blank %}<p class="grace-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h3>{{ block.settings.title | escape }}</h3>

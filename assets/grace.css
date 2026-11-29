@@ -279,13 +279,46 @@ html.grace-dialog-open {
 .grace-detail-description table { display: block; max-width: 100%; overflow-x: auto; }
 
 .grace-fragrance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.grace-fragrance-panel { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); }
-.grace-fragrance-panel--charcoal { --paper: #252321; --ink: var(--white); }
-.grace-fragrance-panel--champagne { --paper: var(--champagne); --ink: var(--espresso); }
-.grace-fragrance-image { aspect-ratio: 1.65; }
+.grace-fragrance-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.grace-fragrance-panel--charcoal {
+  --paper: #282523;
+  --ink: var(--ivory);
+  --fragrance-mat: #363431;
+}
+.grace-fragrance-panel--champagne {
+  --paper: #f3e8d6;
+  --ink: var(--espresso);
+  --fragrance-mat: #e4d1b4;
+}
+.grace-fragrance-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  flex: none;
+  overflow: hidden;
+  background: var(--fragrance-mat);
+  border-bottom: 1px solid var(--rule);
+}
+.grace-fragrance-frame .grace-fragrance-image { position: absolute; inset: 0; }
 .grace-fragrance-image img { width: 100%; height: 100%; object-fit: contain; }
-.grace-fragrance-copy { display: grid; justify-items: start; gap: 12px; padding: clamp(20px, 3.2vw, 43px); }
-.grace-fragrance-copy .grace-button { margin-block-start: 5px; }
+.grace-fragrance-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 42px) clamp(16px, 3vw, 42px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.grace-fragrance-copy h3 { font-size: clamp(1.875rem, 3vw, 2.5rem); }
+.grace-fragrance-copy .grace-richtext { max-width: 34ch; margin-block-end: 6px; }
+.grace-fragrance-copy .grace-button { min-width: min(100%, 172px); margin-block-start: auto; }
 
 .grace-basket {
   --ink: var(--espresso);
@@ -433,7 +466,7 @@ html.grace-dialog-open {
   .grace-product h3 { min-block-size: 0; }
   .grace-detail-grid { grid-template-columns: minmax(0, 1fr); }
   .grace-detail-summary { padding-top: 0; }
-  .grace-fragrance-image { aspect-ratio: 1.45; }
+  .grace-fragrance-frame { aspect-ratio: 4 / 3; }
   .grace-basket-copy { padding: 10px; }
   .grace-basket h3 { font-size: 1.125rem; }
   .grace-basket .grace-button { padding-inline: 6px; }
