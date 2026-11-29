@@ -277,6 +277,7 @@
         "faith": {
           "type": "basket",
           "settings": {
+            "product": "heavenly-medium-gift-basket",
             "title": "Give Comfort, Share Faith",
             "body": "",
             "artwork": "basket-faith",
@@ -286,6 +287,7 @@
         "luxury": {
           "type": "basket",
           "settings": {
+            "product": "luxury-small-gift-basket",
             "title": "A Little Holiday Luxury",
             "body": "",
             "artwork": "basket-luxury",
@@ -295,6 +297,7 @@
         "cheer": {
           "type": "basket",
           "settings": {
+            "product": "wintery-nights-small-gift-basket",
             "title": "Christmas Cheer",
             "body": "",
             "artwork": "basket-cheer",
@@ -304,6 +307,7 @@
         "hope": {
           "type": "basket",
           "settings": {
+            "product": "pamper-me-extra-large-gift-basket",
             "title": "Faith & Hope",
             "body": "",
             "artwork": "basket-hope",
@@ -331,6 +335,8 @@
         "artwork": "none",
         "alt": "",
         "cta_label": "Request a Custom Basket",
+        "request_heading": "Looking for something custom?",
+        "request_body": "<p>Tell us about your occasion, budget, and delivery needs. We’ll confirm pricing and availability by email.</p>",
         "cta_url": ""
       }
     },
