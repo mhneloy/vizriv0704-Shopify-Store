@@ -29,7 +29,7 @@
   </div>
   <div class="grace-product-copy">
     {% if block.settings.category != blank %}<p class="grace-eyebrow">{{ block.settings.category | escape }}</p>{% endif %}
-    <h3 id="{{ card_heading }}">{{ title | escape }}</h3>
+    <h3 id="{{ card_heading }}">{% render 'grace-card-title', title: title, url: item.url %}</h3>
     <p class="grace-price" data-grace-unit-price aria-live="polite">
       {% if item != blank and variant != blank %}
         {{ variant.price | money_with_currency }}

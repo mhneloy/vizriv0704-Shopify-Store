@@ -1,0 +1,15 @@
+{%- liquid
+  assign display_title = title | escape
+  assign title_separators = ' – | — | - |- ' | split: '|'
+  for separator in title_separators
+    if display_title contains separator
+      assign display_title = display_title | replace_first: separator, '-<br>'
+      break
+    endif
+  endfor
+-%}
+{%- if url != blank -%}
+  <a href="{{ url }}">{{ display_title }}</a>
+{%- else -%}
+  {{ display_title }}
+{%- endif -%}

@@ -1,14 +1,6 @@
 {% liquid
   assign item = block.settings.product
   assign title = item.title | default: block.settings.title
-  assign display_title = title | escape
-  assign title_separators = ' – | — | - |- ' | split: '|'
-  for separator in title_separators
-    if display_title contains separator
-      assign display_title = display_title | replace_first: separator, '-<br>'
-      break
-    endif
-  endfor
   assign variant = item.selected_or_first_available_variant | default: item.variants.first
   if variant.available == false and item.available
     assign variant = item.first_available_variant
@@ -25,13 +17,7 @@
     {% render 'grace-image', image: photo, mobile_image: block.settings.mobile_image, artwork: block.settings.artwork, alt: block.settings.alt, class: 'grace-basket-image', sizes: '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 25vw' %}
   </div>
   <div class="grace-basket-copy">
-    <h3>
-      {% if item.url != blank %}
-        <a href="{{ item.url }}">{{ display_title }}</a>
-      {% else %}
-        {{ display_title }}
-      {% endif %}
-    </h3>
+    <h3>{% render 'grace-card-title', title: title, url: item.url %}</h3>
     {% if variant != blank %}<p class="grace-basket-price" data-grace-unit-price aria-live="polite">{{ variant.price | money_with_currency }}</p>{% endif %}
     {% if block.settings.body != blank %}<div class="grace-richtext">{{ block.settings.body }}</div>{% endif %}
     {% if item.available %}
