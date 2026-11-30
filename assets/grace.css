@@ -54,6 +54,26 @@ html.grace-dialog-open {
 }
 .grace-skip:focus { transform: none; }
 
+.grace-back-to-top {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--white);
+  cursor: pointer;
+}
+.grace-back-to-top svg { display: block; }
+.grace-back-to-top:hover { background: var(--burgundy); }
+.grace .grace-back-to-top:focus-visible { outline-color: var(--espresso); }
+
 .grace-wrap {
   width: min(calc(100% - 2 * var(--gutter)), var(--section-width, 1320px));
   margin-inline: auto;

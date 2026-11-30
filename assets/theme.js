@@ -5811,7 +5811,6 @@ theme.backToTop = (function(){
   updateProgress();
   $(window).scroll(updateProgress); 
   var offset = 50;
-  var duration = 550;
   jQuery(window).on('scroll', function() {
     if (jQuery(this).scrollTop() > offset) {
       jQuery('.progress-wrap').addClass('active-progress');
@@ -5821,6 +5820,7 @@ theme.backToTop = (function(){
   });       
   jQuery('.progress-wrap').on('click', function(event) {
     event.preventDefault();
+    var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550;
     jQuery('html, body').animate({scrollTop: 0}, duration);
     return false;
   })

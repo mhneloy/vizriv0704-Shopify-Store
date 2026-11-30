@@ -48,6 +48,7 @@
     {% section 'grace-header' %}
     <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
     {% section 'grace-footer' %}
+    {% render 'back-to-top', grace: true %}
     {% section 'grace-cart-drawer' %}
   </body>
 </html>

@@ -49,5 +49,22 @@
     menu.querySelector('summary').focus();
   });
 
+  const backToTop = document.querySelector('[data-grace-back-to-top]');
+  if (backToTop) {
+    function updateBackToTop() {
+      const shouldShow = window.scrollY > 240;
+      if (backToTop.hidden === shouldShow) backToTop.hidden = !shouldShow;
+    }
+
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('pageshow', updateBackToTop);
+    backToTop.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelector('.grace-header .grace-brand')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+    });
+    updateBackToTop();
+  }
+
   restoreFeedback();
 })();
