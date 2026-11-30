@@ -361,6 +361,8 @@ html.grace-dialog-open {
 .grace-basket-image img { width: 100%; height: 100%; object-fit: contain; }
 .grace-basket-copy { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: clamp(14px, 1.5vw, 22px); }
 .grace-basket h3 { min-block-size: 2.3em; font-size: clamp(1.25rem, 1.65vw, 1.625rem); overflow-wrap: anywhere; }
+.grace-basket h3 a { text-decoration: none; }
+.grace-basket h3 a:hover, .grace-basket h3 a:focus-visible { text-decoration: underline; }
 .grace-basket-price { font-weight: 650; }
 .grace-basket-copy .grace-richtext { font-size: .9375rem; }
 .grace-basket-copy .grace-product-form { padding-top: 8px; }
