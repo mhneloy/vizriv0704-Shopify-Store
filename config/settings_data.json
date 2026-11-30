@@ -2599,6 +2599,28 @@
           "96fa1ba2-600b-4138-90c2-bf903be331e1"
         ],
         "settings": {}
+      },
+      "grace-header": {
+        "type": "grace-header",
+        "settings": {
+          "show_announcement": true,
+          "announcement": "Thoughtful gifts for every meaningful moment.",
+          "sticky": false,
+          "cta_label": "Explore Gifts",
+          "cta_url": ""
+        }
+      },
+      "grace-footer": {
+        "type": "grace-footer",
+        "settings": {
+          "body": "<p>Handcrafted gifts, beautiful fragrances and faith-inspired finds for meaningful moments.</p>",
+          "email": "createdbygracedesigns@gmail.com",
+          "policy_menu": "footer"
+        }
+      },
+      "grace-cart-drawer": {
+        "type": "grace-cart-drawer",
+        "settings": {}
       }
     },
     "content_for_index": [
