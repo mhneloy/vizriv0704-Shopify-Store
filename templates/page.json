@@ -1,1 +1,10 @@
-{"sections":{"main":{"type":"main-page","settings":{}}},"order":["main"]}
+{
+  "layout": "grace",
+  "sections": {
+    "main": {
+      "type": "grace-page-content",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

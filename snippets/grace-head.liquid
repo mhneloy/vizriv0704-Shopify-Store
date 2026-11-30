@@ -1,0 +1,53 @@
+{% liquid
+  assign grace_title = 'Created by Grace Designs | Thoughtful Gifts & Fragrances'
+  assign grace_description = 'Explore handcrafted gifts, natural soaps, fragrances, scented sachets and custom gift baskets from Created by Grace Designs.'
+  assign grace_type = 'website'
+  if settings.share_image != blank
+    assign grace_share = settings.share_image | image_url: width: 1200
+  else
+    assign grace_share = 'grace-gracey.jpg' | asset_url
+  endif
+
+  case request.page_type
+    when 'product'
+      assign grace_title = page_title | default: product.title
+      assign grace_description = page_description | default: product.description | strip_html | strip_newlines | default: product.title | truncate: 155
+      assign grace_type = 'product'
+      if product.featured_image != blank
+        assign grace_share = product.featured_image | image_url: width: 1200
+      endif
+    when 'page'
+      assign grace_title = page_title | default: page.title
+      assign grace_description = page_description | default: page.content | strip_html | strip_newlines | truncate: 155
+    when 'policy'
+      assign grace_title = page_title | default: shop.name
+      assign grace_description = page_description
+  endcase
+
+  unless request.page_type == 'index' or grace_title contains shop.name
+    assign grace_title = grace_title | append: ' | ' | append: shop.name
+  endunless
+  assign grace_share_prefix = grace_share | slice: 0, 2
+  if grace_share_prefix == '//'
+    assign grace_share = grace_share | prepend: 'https:'
+  endif
+%}
+<meta name="theme-color" content="#faf7f0">
+<title>{{ grace_title | escape }}</title>
+<link rel="canonical" href="{{ canonical_url }}">
+{% if settings.favicon != blank %}
+  <link rel="icon" href="{{ settings.favicon | image_url: width: 32 }}">
+{% endif %}
+<meta property="og:type" content="{{ grace_type }}">
+<meta property="og:title" content="{{ grace_title | escape }}">
+{% if grace_description != blank %}
+  <meta name="description" content="{{ grace_description | escape }}">
+  <meta property="og:description" content="{{ grace_description | escape }}">
+{% endif %}
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ grace_share | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ 'grace.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'grace.js' | asset_url }}" defer></script>
+<script src="{{ 'grace-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'grace-product.js' | asset_url }}" defer></script>

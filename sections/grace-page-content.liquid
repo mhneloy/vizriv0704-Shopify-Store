@@ -1,0 +1,14 @@
+<article class="grace-page">
+  <header class="grace-page-title">
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% if page.content != blank %}
+    <div class="grace-page-body">{{ page.content }}</div>
+  {% endif %}
+</article>
+
+{% schema %}
+{
+  "name": "Grace page content"
+}
+{% endschema %}

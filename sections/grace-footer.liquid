@@ -1,5 +1,6 @@
 {% assign home_url = '' %}
 {% unless request.page_type == 'index' %}{% assign home_url = routes.root_url %}{% endunless %}
+{% assign policy_links = section.settings.policy_menu.links %}
 <footer class="grace-footer">
   <div class="grace-wrap">
     <div class="grace-footer-main">
@@ -19,7 +20,36 @@
         {% endfor %}
       </div>
     </div>
-    <p class="grace-copyright">&copy; {{ 'now' | date: '%Y' }} Created by Grace Designs</p>
+    <div class="grace-footer-bottom">
+      {% if policy_links != blank %}
+        <nav class="grace-footer-policies" aria-label="Store policies">
+          <ul role="list">
+            {% for link in policy_links %}
+              <li>
+                <a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                {% if link.links != blank %}
+                  <ul role="list">
+                    {% for child_link in link.links %}
+                      <li>
+                        <a href="{{ child_link.url | escape }}"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a>
+                        {% if child_link.links != blank %}
+                          <ul role="list">
+                            {% for grandchild_link in child_link.links %}
+                              <li><a href="{{ grandchild_link.url | escape }}"{% if grandchild_link.current %} aria-current="page"{% endif %}>{{ grandchild_link.title | escape }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+      <p class="grace-copyright">&copy; {{ 'now' | date: '%Y' }} Created by Grace Designs</p>
+    </div>
   </div>
 </footer>
 
@@ -43,6 +73,11 @@
       "id": "email",
       "label": "Email",
       "default": "createdbygracedesigns@gmail.com"
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policy menu"
     }
   ],
   "blocks": [

@@ -1,9 +1,15 @@
 <!doctype html>
-<html class="no-js " lang="{{ shop.locale }}">
+{% if request.page_type == 'policy' %}
+  {% assign grace_policy_page = true %}
+{% endif %}
+<html{% unless grace_policy_page %} class="no-js "{% endunless %} lang="{% if grace_policy_page %}{{ request.locale.iso_code }}{% else %}{{ shop.locale }}{% endif %}">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {% if grace_policy_page %}
+      {% render 'grace-head' %}
+    {% else %}
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="theme-color" content="{{ settings.color_header_bg }}">
     <link rel="preconnect" href="//cdn.shopify.com" crossorigin>
     <link rel="dns-prefetch" href="//cdn.shopify.com">
@@ -41,9 +47,18 @@
     {%- render 'social-meta-tags' -%}
     {%- render 'header-css' -%}
       <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
     {{ content_for_header }}
   </head>
-  <body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }} body-theme {% if settings.productpage == 'product-2' or settings.productpage == 'product-6' or settings.productpage == 'product-7' %} product-hide-breadcrumb {% endif %}">
+  <body class="{% if grace_policy_page %}grace{% else %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }} body-theme {% if settings.productpage == 'product-2' or settings.productpage == 'product-6' or settings.productpage == 'product-7' %} product-hide-breadcrumb {% endif %}{% endif %}">
+    {% if grace_policy_page %}
+      <a class="grace-skip" href="#MainContent">Skip to content</a>
+      {% section 'grace-header' %}
+      <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
+      {% section 'grace-footer' %}
+      {% render 'back-to-top', grace: true %}
+      {% section 'grace-cart-drawer' %}
+    {% else %}
    {% assign lazy = false %}
     <img {% if lazy %} loading = "lazy" {% endif %} width="99998" height="99999" alt="index" style="pointer-events: none; position: absolute; top: 0; left: 0; width: 98vw; height: 99vh; max-width: 98vw; max-height: 99vh;" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSI5OTk5OXB4IiBoZWlnaHQ9Ijk5OTk5cHgiIHZpZXdCb3g9IjAgMCA5OTk5OSA5OTk5OSIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48ZyBzdHJva2U9Im5vbmUiIGZpbGw9Im5vbmUiIGZpbGwtb3BhY2l0eT0iMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9Ijk5OTk5IiBoZWlnaHQ9Ijk5OTk5Ij48L3JlY3Q+IDwvZz4gPC9zdmc+">
     {%- render 'loading' -%}
@@ -89,6 +104,6 @@
       render 'popup-compare' 
       render 'header-js' 
     -%}
-   
+    {% endif %}
   </body>
 </html>
