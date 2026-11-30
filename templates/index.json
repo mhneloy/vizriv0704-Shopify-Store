@@ -275,16 +275,6 @@
     "baskets": {
       "type": "grace-gift-baskets",
       "blocks": {
-        "faith": {
-          "type": "basket",
-          "settings": {
-            "product": "heavenly-medium-gift-basket",
-            "title": "Give Comfort, Share Faith",
-            "body": "",
-            "artwork": "basket-faith",
-            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon"
-          }
-        },
         "luxury": {
           "type": "basket",
           "settings": {
@@ -305,6 +295,16 @@
             "alt": "Christmas Cheer gift basket with a festive reindeer container"
           }
         },
+        "faith": {
+          "type": "basket",
+          "settings": {
+            "product": "heavenly-medium-gift-basket",
+            "title": "Give Comfort, Share Faith",
+            "body": "",
+            "artwork": "basket-faith",
+            "alt": "Give Comfort, Share Faith basket wrapped with a green ribbon"
+          }
+        },
         "hope": {
           "type": "basket",
           "settings": {
@@ -317,9 +317,9 @@
         }
       },
       "block_order": [
-        "faith",
         "luxury",
         "cheer",
+        "faith",
         "hope"
       ],
       "settings": {
